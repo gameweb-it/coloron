@@ -1,32 +1,45 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Coloron",
-  "description": "Tap the scrolling bars to paint them red, yellow or purple so the bouncing ball always lands on its own color in this free browser game.",
-  "about": "Coloron is a bright, fast color-matching game set in a cheerful seaside scene with waves, mountains and drifting clouds. A ball bounces in place while a row of bars scrolls beneath it, and every time the ball lands, the bar under it must be exactly the same color as the ball.\n\nThe bars start out dark. Tap or click one to paint it red, then keep tapping to cycle it to yellow and purple. The ball changes color on every bounce, so you always have to look ahead and paint the next bar in time. Each clean landing scores a point, and the whole scene speeds up as your score climbs, until one wrong color ends the run with a cheeky verdict on your score.\n\nIt is easy to learn and hard to master, a good fit for quick sessions and for anyone who enjoys reaction games with a splash of color.",
-  "howToPlay": "Press Play and watch the ball bounce over the scrolling bars. Tap or click a bar (anywhere in its column) to color it; every tap cycles it through red, yellow and purple, and red always comes first. The bar under the ball must match the ball's color each time it lands, or the game is over. Your best score is saved in your browser.",
+  "description": "Paint the scrolling runway tiles red, yellow or purple so the bouncing ball always lands on its own colour and symbol in this free reflex game.",
+  "about": "Coloron is a bright reflex game about painting a runway while it moves. A ball bounces in place over a row of tiles that scrolls beneath it, changing colour on every bounce. Tap a tile to cycle it through red, yellow and purple: when the ball comes down, the tile under it has to match, or the run is over.\n\nColour is never the only clue. Red is always a triangle with diagonal stripes and the letter R, yellow is a star with dots and the letter Y, and purple is a diamond with bands and the letter P. The ball carries the same symbol and letter, and the Next chips at the top preview the coming landings, so the game stays playable if you are colour-blind — you can match shapes instead of shades.\n\nChoose Calm for a gentle rhythm, Classic for the original accelerating challenge, or Sprint, where you have 60 seconds and a wrong landing costs 3 of them. Clean landings build a streak, every tenth in a row pays a bonus, and your best score for each mode is saved in your browser.",
+  "howToPlay": "Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are painted for you. Tap or click any tile ahead of the ball to cycle it: one tap makes it a red triangle, two a yellow star, three a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next chips preview the landings after that, so paint ahead instead of waiting. Each clean landing scores a point and the runway speeds up; a wrong or unpainted tile ends a Calm or Classic run, and costs 3 seconds in Sprint.",
   "controls": [
     {
-      "input": "Click / Tap a bar",
-      "action": "Cycle the bar's color: red, yellow, purple"
+      "input": "Click / Tap a tile",
+      "action": "Cycle it: red triangle, yellow star, purple diamond"
     },
     {
-      "input": "P / Esc or the pause button",
-      "action": "Pause and resume the game"
+      "input": "Left / Right arrows",
+      "action": "Choose which tile ahead to paint"
     },
     {
-      "input": "Space / Enter",
-      "action": "Start or retry from the menus"
+      "input": "Space",
+      "action": "Cycle the chosen tile"
     },
     {
-      "input": "Click / Tap buttons",
-      "action": "Play, Retry or return to the Menu"
+      "input": "1 / 2 / 3 or R / Y / V",
+      "action": "Set the chosen tile directly to red, yellow or purple"
+    },
+    {
+      "input": "L",
+      "action": "Toggle the letter labels"
+    },
+    {
+      "input": "Esc / P",
+      "action": "Pause or resume"
+    },
+    {
+      "input": "M",
+      "action": "Mute or unmute"
     }
   ],
   "tips": [
-    "Paint the bars ahead of the ball, not the one it is about to hit, so you are never rushing.",
-    "Red is always the first color, so one tap gives red, two give yellow and three give purple.",
-    "The ball never shows the same color twice in a row, which helps you predict what comes next.",
-    "The game first speeds up after 5 points and keeps accelerating as your score grows, so build a rhythm early."
+    "Paint two or three tiles ahead, not the one the ball is about to hit, and use the Next chips to plan the sequence.",
+    "Count the taps: red takes one, yellow two, purple three. If a tile is already painted, one more tap moves it to the next colour.",
+    "The ball never needs the same colour twice in a row, so the next tile is always one of the other two.",
+    "Match the symbol if colours are hard to tell apart: triangle, star and diamond are on the ball, on every tile and in the Next chips.",
+    "In Sprint a wrong landing is not the end, but it costs 3 seconds: sometimes painting fast and imperfectly beats painting slowly."
   ],
   "faq": [
     {
@@ -34,16 +47,20 @@
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up."
     },
     {
-      "question": "Can I play on a phone or tablet?",
-      "answer": "Yes. Tap anywhere in a bar's column to change its color. The game adapts to the screen in both portrait and landscape, showing several bars ahead of the ball."
+      "question": "Can I play if I am colour-blind?",
+      "answer": "Yes. Every colour has its own shape, pattern and letter: red is a triangle with stripes and an R, yellow is a star with dots and a Y, and purple is a diamond with bands and a P. The ball and the Next preview chips carry the same symbols, so you can play entirely by shape."
     },
     {
-      "question": "Does Coloron get harder over time?",
-      "answer": "Yes. As your score rises the bars scroll and the ball bounces faster, up to nearly twice the starting speed."
+      "question": "What are the three modes?",
+      "answer": "Calm bounces slowly and speeds up gently. Classic starts faster and keeps accelerating until one wrong landing ends the run. Sprint gives you 60 seconds to score as much as you can, and each wrong landing subtracts 3 seconds instead of ending the game."
+    },
+    {
+      "question": "Does it work on phones and tablets?",
+      "answer": "Yes. Tap anywhere in a tile's column to cycle its colour. The runway adapts to portrait and landscape screens and always shows several tiles ahead of the ball."
     },
     {
       "question": "Is my best score saved?",
-      "answer": "Yes. Your best score is stored in your browser and shown during the game, in the menu and on the results screen."
+      "answer": "Yes. Your best score for each mode is stored in your browser on this device and shown on the start screen and during the game."
     }
   ],
   "category": "Arcade",
@@ -52,7 +69,8 @@
     "reflex",
     "tapping",
     "arcade",
-    "bouncing ball"
+    "bouncing ball",
+    "colorblind friendly"
   ],
   "author": "PewPlay",
   "playMode": "SinglePlayer",
@@ -62,5 +80,9 @@
     "screenshots/1.png",
     "screenshots/2.png",
     "screenshots/3.png"
+  ],
+  "draft": false,
+  "exclude": [
+    ".gitattributes"
   ]
 }

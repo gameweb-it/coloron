@@ -1,82 +1,98 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-	<meta charset="utf-8">
-	<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-	<meta name="theme-color" content="#28DAD4">
-	<title>Coloron</title>
-	<link rel="stylesheet" href="style.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#171136">
+  <title>Coloron</title>
+  <script src="ui/pewplay-theme.js"></script>
+  <link rel="stylesheet" href="ui/pewplay-ui.css">
+  <link rel="stylesheet" href="style.css">
 </head>
 <body>
-	<canvas id="game" aria-label="Coloron game area"></canvas>
+  <main id="app">
+    <section id="play" class="hidden" aria-label="Coloron play area">
+      <header id="head">
+        <div class="stat"><span class="stat-label">Score</span><span id="stat-score" class="stat-value">0</span></div>
+        <div class="stat"><span class="stat-label">Streak</span><span id="stat-streak" class="stat-value">×0</span></div>
+        <div class="stat" id="stat-time-wrap"><span class="stat-label">Time</span><span id="stat-time" class="stat-value">–</span></div>
+        <div class="stat best-stat"><span class="stat-label">Best</span><span id="stat-best" class="stat-value">0</span></div>
+        <div id="next" aria-label="Next landings">
+          <span id="next-label">Next</span>
+          <span class="next-chip" id="next-0"></span>
+          <span class="next-chip" id="next-1"></span>
+          <span class="next-chip" id="next-2"></span>
+        </div>
+        <div class="topbar">
+          <button id="btn-labels" class="pp-iconbtn" type="button" aria-label="Letter labels on" aria-pressed="true" title="Letter labels (L)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 19L12 5l7 14h-4.2l-1.1-2.4H10.3L9.2 19H5zm6.7-5.6h2.6L12 10.2l-1.3 3.2z"/></svg>
+          </button>
+          <button id="btn-pause" class="pp-iconbtn" type="button" aria-label="Pause">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1.5"/><rect x="14" y="5" width="4" height="14" rx="1.5"/></svg>
+          </button>
+          <button id="btn-sound" class="pp-iconbtn" type="button" aria-label="Sound on" aria-pressed="true">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z"/><path class="wave" d="M16 8.5a5 5 0 0 1 0 7" fill="none" stroke-width="2" stroke-linecap="round"/></svg>
+          </button>
+          <button id="btn-end" class="pp-iconbtn" type="button" aria-label="End game">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(45 12 12)"/><rect x="10.6" y="4" width="2.8" height="16" rx="1.4" transform="rotate(-45 12 12)"/></svg>
+          </button>
+        </div>
+      </header>
 
-	<div class="hud hidden" id="hud">
-		<button class="icon-btn" id="pauseBtn" type="button" aria-label="Pause">
-			<svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="5" width="4" height="14" rx="1"/><rect x="14" y="5" width="4" height="14" rx="1"/></svg>
-		</button>
-		<div class="hud-score">
-			<div class="score" id="score">0</div>
-			<div class="hud-best" id="hudBest"></div>
-		</div>
-	</div>
+      <div id="stage">
+        <canvas id="game" role="img" aria-label="Coloron track: paint the scrolling tiles to match the bouncing ball"></canvas>
+        <div id="legend" aria-hidden="true">
+          <span class="legend-item chip-r">▲ R · 1 tap</span>
+          <span class="legend-item chip-y">★ Y · 2 taps</span>
+          <span class="legend-item chip-p">◆ P · 3 taps</span>
+        </div>
+      </div>
+      <p id="hint">Tap a tile to cycle <strong>▲ red → ★ yellow → ◆ purple</strong>. Land on your own symbol! Keys: <strong>← →</strong> pick a tile, <strong>Space</strong> paint, <strong>1–3</strong> set colour.</p>
+      <p id="live" class="sr-only" aria-live="polite"></p>
+    </section>
 
-	<div class="learn-to-play" id="learn">Tap the bars to change their color!</div>
+    <section id="start" class="pp-start" aria-labelledby="start-title">
+      <div class="pp-start-inner">
+        <header class="pp-start-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="17" r="10" fill="#ff5a4e"/><path d="M26 11l5.5 9h-11z" fill="#fff4ec"/><rect x="6" y="34" width="12" height="11" rx="3" fill="#ff5a4e"/><rect x="20" y="34" width="12" height="11" rx="3" fill="#ffc93c"/><rect x="34" y="34" width="12" height="11" rx="3" fill="#8b5cf6"/><path d="M26 36.5l1.7 3.4 3.8.5-2.8 2.7.7 3.8-3.4-1.8-3.4 1.8.7-3.8-2.8-2.7 3.8-.5z" fill="#241a52"/></svg>
+          <div>
+            <h1 id="start-title" class="pp-start-title">Coloron</h1>
+            <p class="pp-start-lead">A ball bounces over a scrolling runway of tiles. Paint each tile in time so the ball always lands on its own colour — and its own symbol.</p>
+          </div>
+        </header>
+        <div class="pp-modes">
+          <article class="pp-mode">
+            <svg class="pp-mode-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 320 90" aria-hidden="true"><rect width="320" height="90" fill="#241a52"/><circle cx="86" cy="30" r="19" fill="#ffc93c"/><path d="M86 18l3.8 7.7 8.5 1.2-6.1 6 1.4 8.4-7.6-4-7.6 4 1.4-8.4-6.1-6 8.5-1.2z" fill="#241a52"/><rect x="18" y="58" width="52" height="24" rx="7" fill="#ff5a4e"/><rect x="78" y="58" width="52" height="24" rx="7" fill="#ffc93c"/><rect x="138" y="58" width="52" height="24" rx="7" fill="#8b5cf6"/><rect x="198" y="58" width="52" height="24" rx="7" fill="#4a4370"/><rect x="258" y="58" width="52" height="24" rx="7" fill="#4a4370"/><path d="M44 64l8 12H36z" fill="#fff4ec"/><path d="M164 63l8 8-8 8-8-8z" fill="#fff4ec"/><circle cx="224" cy="70" r="6" fill="none" stroke="#cfc8f5" stroke-width="2.6"/><circle cx="284" cy="70" r="6" fill="none" stroke="#cfc8f5" stroke-width="2.6"/><circle cx="150" cy="22" r="3.5" fill="#ff8fa3"/><circle cx="250" cy="34" r="3" fill="#4cc9c0"/><circle cx="292" cy="16" r="4" fill="#ffd166"/></svg>
+            <h2 class="pp-mode-title">Paint the runway</h2>
+            <p class="pp-mode-text">Tap a tile to cycle it <strong>▲ red → ★ yellow → ◆ purple</strong>. Every colour also has its own shape, pattern and letter, and the <strong>Next</strong> chips preview the coming landings — so colour is never the only clue. One wrong landing ends a Calm or Classic run; in Sprint it costs 3 seconds.</p>
+            <div class="pp-seg" role="group" aria-label="Mode">
+              <button type="button" data-mode="calm">Calm</button>
+              <button type="button" data-mode="classic">Classic</button>
+              <button type="button" data-mode="sprint">Sprint 60s</button>
+            </div>
+            <button id="btn-play" class="pp-btn primary" type="button">Start bouncing</button>
+          </article>
+        </div>
+        <p id="record" class="pp-start-foot"></p>
+      </div>
+    </section>
 
-	<div class="overlay start-game" id="startGame">
-		<div class="menu-box" id="menuBox">
-			<div class="logo-holder">
-				<p class="logo" aria-label="Coloron"><span>C</span><span>o</span><span>l</span><span>o</span><span>r</span><span>o</span><span>n</span></p>
-				<button class="play-button" id="playBtn" type="button">Play</button>
-				<p class="hint">Hint: <span>Red</span> is always the starting color</p>
-				<p class="menu-best" id="menuBest"></p>
-			</div>
-
-			<div class="how-to-play">
-				<div class="section section-1">
-					<h4>The bouncing ball changes color</h4>
-					<div class="content">
-						<div class="ball-demo bouncing" id="demoBall"></div>
-					</div>
-				</div>
-				<div class="section section-2">
-					<h4>Tap a bar to change its color (red, yellow, purple)</h4>
-					<div class="content">
-						<div class="bar bar-1 red" data-index="0"></div>
-						<div class="bar bar-2 yellow" data-index="1"></div>
-						<div class="bar bar-3" data-index="-1"></div>
-					</div>
-				</div>
-				<div class="section section-3">
-					<h4>Always match the colors of the ball and the bar</h4>
-					<div class="content">
-						<div class="ball-demo purple"></div>
-						<div class="bar bar-4 purple"></div>
-					</div>
-				</div>
-			</div>
-		</div>
-	</div>
-
-	<div class="overlay stop-game hidden" id="stopGame">
-		<div class="score-container" id="scoreBox">
-			<h1>Coloron</h1>
-			<div class="final-score" id="finalScore">0!</div>
-			<div class="result" id="result"></div>
-			<div class="final-best" id="finalBest"></div>
-			<div class="buttons">
-				<button class="play-again" id="retryBtn" type="button">Retry</button>
-				<button class="main-menu" id="menuBtn" type="button">Menu</button>
-			</div>
-		</div>
-	</div>
-
-	<div class="overlay pause-screen hidden" id="pauseScreen">
-		<div class="pause-box">
-			<h2>Paused</h2>
-			<button class="play-again" id="resumeBtn" type="button">Resume</button>
-		</div>
-	</div>
-
-	<script src="script.js"></script>
+    <div id="overlay" class="pp-overlay hidden">
+      <div class="pp-panel" role="dialog" aria-labelledby="ov-name">
+        <div class="pp-head">
+          <svg class="pp-icon" viewBox="0 0 52 52" aria-hidden="true"><rect width="52" height="52" rx="14" fill="#241a52"/><circle cx="26" cy="17" r="10" fill="#8b5cf6"/><path d="M26 10l7 7-7 7-7-7z" fill="#fff4ec"/><rect x="6" y="34" width="12" height="11" rx="3" fill="#ff5a4e"/><rect x="20" y="34" width="12" height="11" rx="3" fill="#ffc93c"/><rect x="34" y="34" width="12" height="11" rx="3" fill="#8b5cf6"/></svg>
+          <div id="ov-title" class="pp-eyebrow"></div>
+          <h1 id="ov-name" class="pp-title">Coloron</h1>
+        </div>
+        <p id="ov-text" class="pp-text"></p>
+        <div id="actions" class="pp-actions">
+          <button id="ov-primary" class="pp-btn primary" type="button">Resume</button>
+          <button id="ov-secondary" class="pp-btn" type="button">Restart</button>
+          <button id="ov-tertiary" class="pp-btn" type="button">Main menu</button>
+        </div>
+      </div>
+    </div>
+  </main>
+  <script src="game.js"></script>
 </body>
 </html>
