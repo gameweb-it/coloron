@@ -6,7 +6,7 @@ Paint the scrolling runway tiles red, yellow or purple so the bouncing ball alwa
 
 ## How to play
 
-Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are painted for you. Tap or click any tile ahead of the ball to cycle it: one tap makes it a red triangle, two a yellow star, three a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next chips preview the landings after that, so paint ahead instead of waiting. Each clean landing scores a point and the runway speeds up; a wrong or unpainted tile ends a Calm or Classic run, and costs 3 seconds in Sprint.
+Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are painted for you. Tap or click any tile ahead of the ball to cycle it: one tap makes it a red triangle, two a yellow star, three a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next squares in the scoreboard preview the landings after that, so paint ahead instead of waiting. Each clean landing scores a point and the runway speeds up; a wrong or unpainted tile ends a Calm or Classic run, and costs 3 seconds in Sprint. The red button top-right switches fullscreen (Esc leaves fullscreen without pausing).
 
 | Input | Action |
 |---|---|
@@ -15,7 +15,8 @@ Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are p
 | Space | Cycle the chosen tile |
 | 1 / 2 / 3 or R / Y / V | Set the chosen tile directly to red, yellow or purple |
 | L | Toggle the letter labels |
-| Esc / P | Pause or resume |
+| Esc / P | Pause or resume (Esc leaves fullscreen first) |
+| Red button, top-right | Fullscreen on or off |
 | M | Mute or unmute |
 
 ## Run it locally

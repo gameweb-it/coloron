@@ -3,12 +3,15 @@
    A ball bounces over a scrolling runway of tiles. Tap a tile to cycle it
    red triangle -> yellow star -> purple diamond; the ball must land on its
    own colour AND symbol. Colour is never the only clue: every colour has a
-   shape, a pattern and a letter, and the Next chips preview landings. */
+   shape, a pattern and a letter, and the Next squares preview landings.
+   Zero-bar HUD over a fairground runway: mode panel top-left, big
+   scoreboard top-centre, red fullscreen + labels/pause/sound/end
+   top-right (fullscreen also in menu), tap legend bottom-left. */
 (function () {
   var $ = function (id) { return document.getElementById(id); };
   var COLORS = [
     { name: 'red',    letter: 'R', symbol: '▲', fill: '#ff5a4e', ink: '#fff4ec', freq: 523.25 },
-    { name: 'yellow', letter: 'Y', symbol: '★', fill: '#ffc93c', ink: '#241a52', freq: 659.25 },
+    { name: 'yellow', letter: 'Y', symbol: '★', fill: '#ffc93c', ink: '#3a2a12', freq: 659.25 },
     { name: 'purple', letter: 'P', symbol: '◆', fill: '#8b5cf6', ink: '#fff4ec', freq: 783.99 }
   ];
   var MODES = {
@@ -88,7 +91,7 @@
       tileW: tileW, tileH: tileH, ground: ground, tileTop: ground - tileH,
       ballX: W * (W < 560 ? 0.27 : 0.30),
       ballR: Math.max(24, Math.min(42, tileW * 0.34)),
-      bounce: Math.max(96, Math.min(250, H * 0.36))
+      bounce: Math.max(80, Math.min(250, H * 0.36, ground - tileH - 150))
     };
   }
 
@@ -107,12 +110,23 @@
     $('start').classList.add('hidden');
     $('play').classList.remove('hidden');
     hideOverlay();
-    syncModeButtons(); syncHud(); resize();
+    syncModeButtons(); syncChrome(); syncHud(); resize();
     announce(MODES[mode].label + ' run started. Next landing: ' + describe(queue[0]) + '.');
     lastTs = performance.now();
     cancelAnimationFrame(raf); raf = requestAnimationFrame(loop);
   }
   function describe(c) { return COLORS[c].symbol + ' ' + COLORS[c].name + ' (' + COLORS[c].letter + ')'; }
+  function syncChrome() {
+    var inGame = screen !== 'menu';
+    $('hud-mode').classList.toggle('hidden', !inGame);
+    $('scoreboard').classList.toggle('hidden', !inGame);
+    document.querySelectorAll('.topbar .in-game').forEach(function (b) { b.classList.toggle('hidden', !inGame); });
+    $('hud-mode-name').textContent = MODES[mode].label + (mode === 'sprint' ? ' 60s' : '');
+    $('hud-mode-sub').textContent = mode === 'calm' ? 'Gentle rhythm · paint ahead'
+      : mode === 'sprint' ? 'Wrong landing costs 3s' : 'One wrong landing ends it';
+    $('wrap-best').classList.toggle('hidden', mode === 'sprint');
+    $('wrap-time').classList.toggle('hidden', mode !== 'sprint');
+  }
 
   function judge(k) {
     var need = queueAt(k), got = tileAt(k);
@@ -182,7 +196,7 @@
   function toMenu() {
     screen = 'menu';
     $('play').classList.add('hidden'); $('start').classList.remove('hidden');
-    hideOverlay(); syncModeButtons(); syncRecord();
+    hideOverlay(); syncModeButtons(); syncChrome(); syncRecord();
   }
 
   /* ---------- painting ---------- */
@@ -253,7 +267,7 @@
       ctx.lineWidth = 7;
       for (var d = -h; d < w + h; d += 26) { ctx.beginPath(); ctx.moveTo(x + d, y + h); ctx.lineTo(x + d + h, y); ctx.stroke(); }
     } else if (c === 1) { // dots
-      ctx.fillStyle = '#241a52'; ctx.globalAlpha = 0.16;
+      ctx.fillStyle = '#3a2a12'; ctx.globalAlpha = 0.16;
       for (var px = x + 14; px < x + w; px += 26) for (var py = y + 14; py < y + h; py += 26) { ctx.beginPath(); ctx.arc(px, py, 4.5, 0, 7); ctx.fill(); }
     } else { // horizontal bands
       for (var by = y + 10; by < y + h; by += 24) ctx.fillRect(x, by, w, 7);
@@ -267,35 +281,53 @@
     var dark = document.documentElement.getAttribute('data-theme') === 'dark';
     var g = geo();
     var grad = ctx.createLinearGradient(0, 0, 0, H);
-    if (dark) { grad.addColorStop(0, '#171136'); grad.addColorStop(1, '#2a1c5e'); }
-    else { grad.addColorStop(0, '#dfe6ff'); grad.addColorStop(1, '#f3ecff'); }
+    if (dark) { grad.addColorStop(0, '#14202e'); grad.addColorStop(1, '#274156'); }
+    else { grad.addColorStop(0, '#fff3d6'); grad.addColorStop(1, '#ffe0ae'); }
     ctx.fillStyle = grad; ctx.fillRect(0, 0, W, H);
 
-    // soft backdrop arcs + sparkles (parallax, off with reduced motion)
+    // fairground backdrop: sun/moon, drifting clouds, bunting, confetti
     var drift = reduced ? 0 : (head * 14) % 340;
-    ctx.globalAlpha = dark ? 0.16 : 0.20;
-    var blobs = [[0.16, 0.30, 120, '#8b5cf6'], [0.78, 0.22, 150, '#ff8fa3'], [0.55, 0.45, 90, '#4cc9c0']];
-    blobs.forEach(function (b) {
-      var bx = ((b[0] * W - drift * 0.4) % (W + 300) + W + 300) % (W + 300) - 150;
-      ctx.fillStyle = b[3]; ctx.beginPath(); ctx.arc(bx, b[1] * H, b[2] * Math.min(1, W / 900 + 0.4), 0, 7); ctx.fill();
+    ctx.fillStyle = dark ? '#fdf3dd' : '#ffd166';
+    ctx.beginPath(); ctx.arc(W * 0.88, H * 0.20, Math.min(46, W * 0.05 + 18), 0, 7); ctx.fill();
+    if (dark) { ctx.fillStyle = '#1a2c3c'; ctx.beginPath(); ctx.arc(W * 0.88 + 18, H * 0.20 - 10, Math.min(38, W * 0.04 + 14), 0, 7); ctx.fill(); }
+    ctx.fillStyle = dark ? 'rgba(253,243,221,0.14)' : 'rgba(255,250,240,0.85)';
+    [[0.14, 0.24, 1], [0.52, 0.16, 0.75], [0.70, 0.34, 0.6]].forEach(function (cl) {
+      var cx = ((cl[0] * W - drift * 0.35) % (W + 320) + W + 320) % (W + 320) - 160;
+      var cy = cl[1] * H, r = 26 * cl[2] * Math.min(1.3, W / 800 + 0.4);
+      ctx.beginPath();
+      ctx.arc(cx, cy, r, 0, 7); ctx.arc(cx + r * 1.1, cy + r * 0.18, r * 0.78, 0, 7);
+      ctx.arc(cx - r * 1.05, cy + r * 0.22, r * 0.7, 0, 7); ctx.fill();
     });
-    ctx.globalAlpha = 1;
+    var bunt = ['#ff5a4e', '#ffc93c', '#8b5cf6', '#17b8a6'];
+    for (var bi = 0; bi * 54 < W + 54; bi++) {
+      var bx2 = bi * 54 - (drift * 0.6 % 54), sag = Math.sin(bi * 1.7) * 5;
+      ctx.fillStyle = bunt[bi % 4];
+      ctx.beginPath(); ctx.moveTo(bx2, 0); ctx.lineTo(bx2 + 54, 0); ctx.lineTo(bx2 + 27, 34 + sag); ctx.closePath(); ctx.fill();
+    }
+    var confetti = ['rgba(255,90,78,0.5)', 'rgba(255,201,60,0.65)', 'rgba(139,92,246,0.45)', 'rgba(23,184,166,0.5)'];
     for (var s = 0; s < 26; s++) {
       var sx = ((s * 173.3 - drift) % (W + 40) + W + 40) % (W + 40) - 20;
-      var sy = ((s * 97.7) % Math.max(60, H * 0.55)) + 18;
-      ctx.fillStyle = dark ? 'rgba(255,244,236,0.55)' : 'rgba(106,74,240,0.35)';
+      var sy = ((s * 97.7) % Math.max(60, H * 0.5)) + 52;
+      ctx.fillStyle = dark ? 'rgba(253,243,221,0.5)' : confetti[s % 4];
       ctx.beginPath(); ctx.arc(sx, sy, s % 3 === 0 ? 3 : 2, 0, 7); ctx.fill();
     }
 
-    // ground
-    ctx.fillStyle = dark ? '#120c2c' : '#c9c2f2';
+    // wooden runway planks (scrolling with the tiles)
+    ctx.fillStyle = dark ? '#43301c' : '#b5763f';
     ctx.fillRect(0, g.ground, W, H - g.ground);
-    ctx.fillStyle = dark ? 'rgba(255,244,236,0.18)' : 'rgba(36,26,82,0.16)';
+    ctx.fillStyle = dark ? 'rgba(253,243,221,0.22)' : 'rgba(255,247,234,0.55)';
     ctx.fillRect(0, g.ground, W, 3);
+    ctx.strokeStyle = dark ? 'rgba(20,12,4,0.5)' : 'rgba(90,52,20,0.4)';
+    ctx.lineWidth = 2;
+    var plankOff = ((head * g.tileW) % 92 + 92) % 92;
+    for (var px2 = -plankOff; px2 < W; px2 += 92) {
+      ctx.beginPath(); ctx.moveTo(px2, g.ground + 4); ctx.lineTo(px2 - 14, H); ctx.stroke();
+    }
+    ctx.beginPath(); ctx.moveTo(0, g.ground + (H - g.ground) * 0.55); ctx.lineTo(W, g.ground + (H - g.ground) * 0.55); ctx.stroke();
 
     // landing guide
     ctx.save();
-    ctx.strokeStyle = dark ? 'rgba(255,244,236,0.4)' : 'rgba(36,26,82,0.35)';
+    ctx.strokeStyle = dark ? 'rgba(253,243,221,0.45)' : 'rgba(58,42,18,0.4)';
     ctx.lineWidth = 2; ctx.setLineDash([5, 7]);
     ctx.beginPath(); ctx.moveTo(g.ballX, g.tileTop - g.bounce - g.ballR - 14); ctx.lineTo(g.ballX, g.tileTop); ctx.stroke();
     ctx.restore();
@@ -312,12 +344,12 @@
       var y = g.tileTop - lift, h = g.tileH + lift;
       ctx.save();
       if (state < 0) {
-        ctx.fillStyle = dark ? '#3d3670' : '#9a94c4';
+        ctx.fillStyle = dark ? '#54606e' : '#e8dcc4';
         rr(x + shrink / 2, y, w - shrink, h, 14); ctx.fill();
-        ctx.strokeStyle = dark ? 'rgba(255,244,236,0.45)' : 'rgba(36,26,82,0.4)';
+        ctx.strokeStyle = dark ? 'rgba(253,243,221,0.5)' : 'rgba(122,90,44,0.55)';
         ctx.lineWidth = 2; ctx.setLineDash([6, 6]);
         rr(x + shrink / 2 + 2, y + 2, w - shrink - 4, h - 4, 12); ctx.stroke(); ctx.setLineDash([]);
-        ctx.strokeStyle = dark ? '#cfc8f5' : '#f3ecff'; ctx.lineWidth = 4;
+        ctx.strokeStyle = dark ? '#d8e2e8' : '#a08b62'; ctx.lineWidth = 4;
         ctx.beginPath(); ctx.arc(cx, y + h / 2, Math.min(17, w * 0.2), 0, 7); ctx.stroke();
       } else {
         ctx.fillStyle = COLORS[state].fill;
@@ -325,9 +357,9 @@
         drawPattern(state, x + shrink / 2, y, w - shrink, h);
         drawSymbol(state, cx, y + h / 2, Math.min(34, w * 0.36), COLORS[state].ink);
         if (labels) {
-          ctx.fillStyle = 'rgba(18,12,44,0.72)';
+          ctx.fillStyle = 'rgba(43,32,18,0.74)';
           ctx.beginPath(); ctx.arc(x + 17, y + 17, 12, 0, 7); ctx.fill();
-          ctx.fillStyle = '#fff4ec'; ctx.font = '800 13px ' + getComputedStyle(document.body).fontFamily;
+          ctx.fillStyle = '#fff7ea'; ctx.font = '800 13px ' + getComputedStyle(document.body).fontFamily;
           ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
           ctx.fillText(COLORS[state].letter, x + 17, y + 18);
         }
@@ -343,9 +375,9 @@
       }
       // keyboard cursor
       if (screen === 'playing' && i === nextLanding + cursor) {
-        ctx.strokeStyle = '#6a4af0'; ctx.lineWidth = 3.5;
+        ctx.strokeStyle = '#0f766e'; ctx.lineWidth = 3.5;
         rr(x - 3, y - 3, w + 6, h + 6, 17); ctx.stroke();
-        ctx.fillStyle = '#6a4af0';
+        ctx.fillStyle = '#0f766e';
         ctx.beginPath(); ctx.moveTo(cx - 9, y - 20); ctx.lineTo(cx + 9, y - 20); ctx.lineTo(cx, y - 9); ctx.closePath(); ctx.fill();
       }
       ctx.restore();
@@ -361,7 +393,7 @@
     var squash = phase < 0.09 || phase > 0.96 ? 0.82 : 1;
     var ballY = g.tileTop - g.ballR * squash - hop * g.bounce;
     // shadow
-    ctx.fillStyle = 'rgba(18,12,44,0.30)';
+    ctx.fillStyle = 'rgba(58,42,18,0.32)';
     ctx.beginPath();
     ctx.ellipse(g.ballX, g.tileTop + 6, g.ballR * (1.05 - hop * 0.45), 7 - hop * 3, 0, 0, 7);
     ctx.fill();
@@ -369,7 +401,7 @@
     ctx.translate(g.ballX, ballY); ctx.scale(2 - squash > 1.18 ? 1.18 : (squash < 1 ? 1.14 : 1), squash);
     ctx.fillStyle = COLORS[need].fill;
     ctx.beginPath(); ctx.arc(0, 0, g.ballR, 0, 7); ctx.fill();
-    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(18,12,44,0.55)'; ctx.stroke();
+    ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(58,42,18,0.6)'; ctx.stroke();
     ctx.fillStyle = 'rgba(255,255,255,0.4)';
     ctx.beginPath(); ctx.arc(-g.ballR * 0.36, -g.ballR * 0.42, g.ballR * 0.22, 0, 7); ctx.fill();
     drawSymbol(need, 0, labels ? -g.ballR * 0.14 : 0, g.ballR * 0.78, COLORS[need].ink);
@@ -419,7 +451,7 @@
     syncTime();
     for (var i = 0; i < 3; i++) {
       var c = queueAt(nextLanding + i), chip = $('next-' + i);
-      chip.className = 'next-chip c' + c + (i === 0 ? ' first' : '');
+      chip.className = 'next-sq c' + c + (i === 0 ? ' first' : '');
       chip.textContent = COLORS[c].symbol + (labels ? ' ' + COLORS[c].letter : '');
       chip.title = describe(c);
     }
@@ -497,6 +529,7 @@
     var k = e.key;
     if ([' ', 'ArrowLeft', 'ArrowRight', 'ArrowUp', 'ArrowDown'].indexOf(k) >= 0) e.preventDefault();
     if (k === 'Escape' || k === 'p' || k === 'P') {
+      if (k === 'Escape' && fsElement()) return; // Esc exits fullscreen, no pause
       if (screen === 'playing') pause(); else if (screen === 'paused') resume();
       return;
     }
@@ -521,7 +554,33 @@
   window.addEventListener('resize', resize);
   window.addEventListener('pewplay-theme', function () { draw(performance.now()); });
 
-  syncModeButtons(); syncRecord(); syncSound(); syncLabels();
+  /* fullscreen: red button in-game, also in the menu. Safari iPhone has no
+     element fullscreen: button hidden; a refused request hides it too. */
+  var btnFs = $('btn-fullscreen');
+  function fsElement() { return document.fullscreenElement || document.webkitFullscreenElement || null; }
+  function fsSupported() {
+    var elm = document.documentElement;
+    return !!((document.fullscreenEnabled || document.webkitFullscreenEnabled) &&
+              (elm.requestFullscreen || elm.webkitRequestFullscreen));
+  }
+  function syncFs() { btnFs.setAttribute('aria-label', fsElement() ? 'Exit fullscreen' : 'Enter fullscreen'); }
+  if (!fsSupported()) btnFs.classList.add('hidden');
+  document.addEventListener('fullscreenchange', syncFs);
+  document.addEventListener('webkitfullscreenchange', syncFs);
+  btnFs.addEventListener('click', function () {
+    btnFs.blur();
+    try {
+      var pr;
+      if (fsElement()) pr = document.exitFullscreen ? document.exitFullscreen() : document.webkitExitFullscreen();
+      else {
+        var elm = document.documentElement;
+        pr = elm.requestFullscreen ? elm.requestFullscreen() : elm.webkitRequestFullscreen();
+      }
+      if (pr && pr.catch) pr.catch(function () { btnFs.classList.add('hidden'); });
+    } catch (err) { btnFs.classList.add('hidden'); }
+  });
+
+  syncModeButtons(); syncChrome(); syncRecord(); syncSound(); syncLabels();
 
   /* test / screenshot hooks */
   window.Coloron = {

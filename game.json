@@ -2,8 +2,8 @@
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Coloron",
   "description": "Paint the scrolling runway tiles red, yellow or purple so the bouncing ball always lands on its own colour and symbol in this free reflex game.",
-  "about": "Coloron is a bright reflex game about painting a runway while it moves. A ball bounces in place over a row of tiles that scrolls beneath it, changing colour on every bounce. Tap a tile to cycle it through red, yellow and purple: when the ball comes down, the tile under it has to match, or the run is over.\n\nColour is never the only clue. Red is always a triangle with diagonal stripes and the letter R, yellow is a star with dots and the letter Y, and purple is a diamond with bands and the letter P. The ball carries the same symbol and letter, and the Next chips at the top preview the coming landings, so the game stays playable if you are colour-blind — you can match shapes instead of shades.\n\nChoose Calm for a gentle rhythm, Classic for the original accelerating challenge, or Sprint, where you have 60 seconds and a wrong landing costs 3 of them. Clean landings build a streak, every tenth in a row pays a bonus, and your best score for each mode is saved in your browser.",
-  "howToPlay": "Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are painted for you. Tap or click any tile ahead of the ball to cycle it: one tap makes it a red triangle, two a yellow star, three a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next chips preview the landings after that, so paint ahead instead of waiting. Each clean landing scores a point and the runway speeds up; a wrong or unpainted tile ends a Calm or Classic run, and costs 3 seconds in Sprint.",
+  "about": "Coloron is a bright reflex game about painting a runway while it moves. A ball bounces in place over a row of tiles that scrolls beneath it, changing colour on every bounce. Tap a tile to cycle it through red, yellow and purple: when the ball comes down, the tile under it has to match, or the run is over.\n\nColour is never the only clue. Red is always a triangle with diagonal stripes and the letter R, yellow is a star with dots and the letter Y, and purple is a diamond with bands and the letter P. The ball carries the same symbol and letter, and the Next squares in the scoreboard preview the coming landings, so the game stays playable if you are colour-blind — you can match shapes instead of shades.\n\nChoose Calm for a gentle rhythm, Classic for the original accelerating challenge, or Sprint, where you have 60 seconds and a wrong landing costs 3 of them. Clean landings build a streak, every tenth in a row pays a bonus, and your best score for each mode is saved in your browser.",
+  "howToPlay": "Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are painted for you. Tap or click any tile ahead of the ball to cycle it: one tap makes it a red triangle, two a yellow star, three a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next squares in the scoreboard preview the landings after that, so paint ahead instead of waiting. Each clean landing scores a point and the runway speeds up; a wrong or unpainted tile ends a Calm or Classic run, and costs 3 seconds in Sprint. The red button top-right switches fullscreen (Esc leaves fullscreen without pausing).",
   "controls": [
     {
       "input": "Click / Tap a tile",
@@ -27,18 +27,22 @@
     },
     {
       "input": "Esc / P",
-      "action": "Pause or resume"
+      "action": "Pause or resume (Esc leaves fullscreen first)"
     },
     {
       "input": "M",
       "action": "Mute or unmute"
+    },
+    {
+      "input": "Red button, top-right",
+      "action": "Fullscreen on or off"
     }
   ],
   "tips": [
-    "Paint two or three tiles ahead, not the one the ball is about to hit, and use the Next chips to plan the sequence.",
+    "Paint two or three tiles ahead, not the one the ball is about to hit, and use the Next squares to plan the sequence.",
     "Count the taps: red takes one, yellow two, purple three. If a tile is already painted, one more tap moves it to the next colour.",
     "The ball never needs the same colour twice in a row, so the next tile is always one of the other two.",
-    "Match the symbol if colours are hard to tell apart: triangle, star and diamond are on the ball, on every tile and in the Next chips.",
+    "Match the symbol if colours are hard to tell apart: triangle, star and diamond are on the ball, on every tile and in the Next squares.",
     "In Sprint a wrong landing is not the end, but it costs 3 seconds: sometimes painting fast and imperfectly beats painting slowly."
   ],
   "faq": [
@@ -48,7 +52,7 @@
     },
     {
       "question": "Can I play if I am colour-blind?",
-      "answer": "Yes. Every colour has its own shape, pattern and letter: red is a triangle with stripes and an R, yellow is a star with dots and a Y, and purple is a diamond with bands and a P. The ball and the Next preview chips carry the same symbols, so you can play entirely by shape."
+      "answer": "Yes. Every colour has its own shape, pattern and letter: red is a triangle with stripes and an R, yellow is a star with dots and a Y, and purple is a diamond with bands and a P. The ball and the Next preview squares carry the same symbols, so you can play entirely by shape."
     },
     {
       "question": "What are the three modes?",
