@@ -1,9 +1,10 @@
 {
   "$schema": "https://raw.githubusercontent.com/pewplay/pewplay/main/schema/game.schema.json",
   "title": "Coloron",
-  "description": "Paint the scrolling runway tiles red, yellow or purple so the bouncing ball always lands on its own colour and symbol in this free reflex game.",
+  "seoTitle": "Coloron: Free Color Matching Reflex Game Online",
+  "description": "Coloron is a free online reflex game: paint the scrolling tiles so the bouncing ball always lands on its matching colour and symbol.",
   "about": "Coloron is a bright reflex game about painting a runway while it moves. A ball bounces in place over a row of tiles that scrolls beneath it, changing colour on every bounce. Tap a tile to cycle it through red, yellow and purple: when the ball comes down, the tile under it has to match, or the run is over.\n\nColour is never the only clue. Red is always a triangle with diagonal stripes and the letter R, yellow is a star with dots and the letter Y, and purple is a diamond with bands and the letter P. The ball carries the same symbol and letter, and the Next squares in the scoreboard preview the coming landings, so the game stays playable if you are colour-blind — you can match shapes instead of shades.\n\nChoose Calm for a gentle rhythm, Classic for the original accelerating challenge, or Sprint, where you have 60 seconds and a wrong landing costs 3 of them. Clean landings build a streak, every tenth in a row pays a bonus, and your best score for each mode is saved in your browser.",
-  "howToPlay": "Pick Calm, Classic or Sprint and press Start bouncing. The first two tiles are painted for you. Tap or click any tile ahead of the ball to cycle it: one tap makes it a red triangle, two a yellow star, three a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next squares in the scoreboard preview the landings after that, so paint ahead instead of waiting. Each clean landing scores a point and the runway speeds up; a wrong or unpainted tile ends a Calm or Classic run, and costs 3 seconds in Sprint. The red button top-right switches fullscreen (Esc leaves fullscreen without pausing).",
+  "howToPlay": "In Coloron your goal is to paint the moving runway so the bouncing ball always lands on a matching tile. Choose a mode and press Start bouncing; the first two tiles are painted for you. Tap a tile ahead to cycle it: once for a red triangle, twice for a yellow star, three times for a purple diamond, then it wraps around. The ball shows the colour and symbol it needs, and the Next squares preview later landings.\n\nEach clean landing scores a point and speeds up the runway, and every tenth in a row pays a bonus. A wrong or unpainted tile ends a Calm or Classic run. Calm is gentle, Classic accelerates harder, and Sprint lasts 60 seconds with each wrong landing costing 3 seconds.",
   "controls": [
     {
       "input": "Click / Tap a tile",
@@ -46,6 +47,10 @@
     "In Sprint a wrong landing is not the end, but it costs 3 seconds: sometimes painting fast and imperfectly beats painting slowly."
   ],
   "faq": [
+    {
+      "question": "How do you play Coloron?",
+      "answer": "Tap the tiles ahead of the ball until each shows the same colour and symbol the ball will need. Paint early, follow the Next squares and keep your streak going as the pace rises."
+    },
     {
       "question": "Is Coloron free to play?",
       "answer": "Yes. It is completely free and runs in your browser with no download or sign-up."
